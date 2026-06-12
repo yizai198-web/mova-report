@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOVA 智能清洁 · 国内运营规划分析报告</title>
+<style>
+  :root {
+    --blue: #1A4FC4;
+    --blue-light: #DBEAFE;
+    --blue-mid: #2563EB;
+    --dark: #1E293B;
+    --gray: #64748B;
+    --gray-light: #F1F5F9;
+    --border: #E2E8F0;
+    --white: #fff;
+    --accent: #0EA5E9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #F8FAFC;
+    color: var(--dark);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px;
+  }
+  .nav-brand { font-weight: 700; font-size: 15px; color: var(--blue); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 13px; color: var(--gray); text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0F2A6E 0%, #1A4FC4 60%, #2563EB 100%);
+    color: white;
+    padding: 80px 2rem 72px;
+    text-align: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+  .hero p { font-size: 15px; opacity: 0.75; max-width: 520px; margin: 0 auto 32px; }
+  .hero-meta { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .hero-meta span { font-size: 13px; opacity: 0.65; }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 2rem; }
+
+  /* SECTION */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-child { border-bottom: none; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    color: var(--blue-mid); text-transform: uppercase;
+    background: var(--blue-light); border-radius: 4px;
+    padding: 3px 10px; margin-bottom: 12px;
+  }
+  h2 { font-size: clamp(20px, 3vw, 26px); font-weight: 700; color: var(--dark); margin-bottom: 8px; }
+  h3 { font-size: 17px; font-weight: 600; color: var(--dark); margin: 28px 0 12px; }
+  .section-desc { color: var(--gray); font-size: 15px; max-width: 680px; margin-bottom: 32px; line-height: 1.75; }
+
+  /* CARDS */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 24px 0; }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-size: 18px; }
+  .card h4 { font-size: 14px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .card p { font-size: 13px; color: var(--gray); line-height: 1.65; }
+
+  /* TABLE */
+  .table-wrap { overflow-x: auto; margin: 20px 0; border-radius: 10px; border: 1px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead tr { background: var(--blue); }
+  thead th { color: white; font-weight: 600; padding: 11px 16px; text-align: left; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: var(--gray-light); }
+  tbody tr:nth-child(odd) { background: var(--white); }
+  tbody td { padding: 10px 16px; color: var(--dark); border-top: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 4px; padding: 2px 8px; }
+  .tag-red { background: #FEE2E2; color: #991B1B; }
+  .tag-yellow { background: #FEF3C7; color: #92400E; }
+  .tag-green { background: #D1FAE5; color: #065F46; }
+
+  /* HIGHLIGHT BOX */
+  .highlight {
+    background: var(--blue-light);
+    border-left: 4px solid var(--blue-mid);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: #1E3A8A;
+    line-height: 1.75;
+  }
+
+  /* FUNNEL */
+  .funnel { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
+  .funnel-step {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .funnel-step::after {
+    content: '↓';
+    position: absolute; bottom: -18px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--blue-mid); font-size: 16px; z-index: 1;
+  }
+  .funnel-step:last-child::after { display: none; }
+  .funnel-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--blue); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; flex-shrink: 0;
+  }
+  .funnel-content h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .funnel-content p { font-size: 13px; color: var(--gray); }
+
+  /* MATRIX */
+  .matrix { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0; }
+  .matrix-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .matrix-card .pct { font-size: 28px; font-weight: 700; color: var(--blue); }
+  .matrix-card .label { font-size: 13px; font-weight: 600; color: var(--dark); margin: 4px 0; }
+  .matrix-card .desc { font-size: 12.5px; color: var(--gray); line-height: 1.6; }
+
+  /* QUOTE */
+  .quote {
+    background: #0F2A6E;
+    color: white;
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .quote p { font-size: 17px; font-weight: 500; line-height: 1.7; opacity: 0.95; }
+  .quote small { font-size: 13px; opacity: 0.55; display: block; margin-top: 10px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 28px 2rem;
+    font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    nav .nav-links { display: none; }
+    .matrix { grid-template-columns: 1fr; }
+    .hero { padding: 56px 1.5rem 48px; }
+    section { padding: 40px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">MOVA · 运营规划报告</div>
+  <div class="nav-links">
+    <a href="#summary">总结</a>
+    <a href="#kol">达人运营</a>
+    <a href="#content">内容策略</a>
+    <a href="#funnel">闭环链路</a>
+    <a href="#rhythm">运营节奏</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">内部策略参考</div>
+  <h1>MOVA 智能清洁<br>国内运营规划分析报告</h1>
+  <p>聚焦 A2 兴趣种草与 A3 决策收割，构建分层达人矩阵与场景化内容运营闭环</p>
+  <div class="hero-meta">
+    <span>2026年6月</span>
+    <span>·</span>
+    <span>达人运营深度版</span>
+    <span>·</span>
+    <span>MOVA 运营策略部</span>
+  </div>
+</div>
+
+<!-- 一、整体总结 -->
+<section id="summary">
+  <div class="container">
+    <div class="section-label">01 整体总结</div>
+    <h2>现状诊断与核心战略方向</h2>
+    <p class="section-desc">MOVA 自 2024 年独立以来，凭借自研芯片、轮足技术、AI 避障等硬核技术优势，在国内高端清洁电器赛道快速起量（2025 年增速约 400%）。当前国内运营存在三大核心短板，亟需系统性补齐。</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <h4>内容结构单一</h4>
+        <p>内容偏科技参数，缺少生活化、情绪化爆款。用户对功能感知弱，转化效率受限。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <h4>达人矩阵不均衡</h4>
+        <p>腰部科技 KOL 主导，头部背书和素人口碑覆盖不足，剧情破圈内容几乎缺失。</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">⚠️</div>
+        <h4>品牌认知模糊</h4>
+        <p>国内消费者对 MOVA 独立高端品牌的认知仍与追觅绑定，高端定位心智未建立。</p>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>核心战略：</strong>在 A2（兴趣种草）和 A3（决策收割）两个核心阶段，构建「分层达人矩阵 × 场景化真实内容 × 平台差异化投放」的精细化运营闭环，用差异化体验补齐品牌认知短板，快速抢占高端智能清洁赛道心智。
+    </div>
+
+    <h3>MOVA 核心技术优势 → 用户可感知价值转化</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>技术优势</th><th>用户可感知的价值描述</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>轮足越障技术</td><td>地毯、门槛、地垫无障碍跨越，不卡机不求救</td></tr>
+          <tr><td>AI 全场景避障</td><td>玩具、电线、宠物碗自动绕行，养宠家庭放心用</td></tr>
+          <tr><td>活水热洗拖地</td><td>用干净热水拖地，拖地后布不脏不臭不用手洗</td></tr>
+          <tr><td>防缠毛多重设计</td><td>长发、宠物毛不缠绕，不用天天清理滚刷</td></tr>
+          <tr><td>三年整机质保</td><td>比行业均值多 2 年，买贵一点，省心 3 年</td></tr>
+          <tr><td>自研芯片 + 独立高端定位</td><td>面向 5000+ 客单的全球化 AI 品牌，不是平价替代</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 二、达人运营 -->
+<section id="kol">
+  <div class="container">
+    <div class="section-label">02 达人运营规划</div>
+    <h2>分层达人矩阵（四层模型）</h2>
+    <p class="section-desc">达人运营是 MOVA 当前阶段补齐品牌认知、快速积累 A2-A3 人群资产的最高 ROI 投入方向。四层达人分工各有侧重，相互协作形成完整的用户触达链路。</p>
+
+    <div class="matrix">
+      <div class="matrix-card">
+        <div class="pct">15%</div>
+        <div class="label">头部达人（500w+ 粉丝）</div>
+        <div class="desc">科技数码、高端家居大 V。职能：树立高端技术形象，品牌背书。内容方向：黑科技实测、竞品横评、AI 功能深度解析。</div>
+      </div>
+      <div class="matrix-card" style="border-color: var(--blue-mid);">
+        <div class="pct" style="color:#0EA5E9">50%</div>
+        <div class="label">腰部达人（10w-500w 粉丝）</div>
+        <div class="desc">家居生活、养宠、母婴、新中产类博主。职能：主力种草，场景化深度转化。贡献约 60% 的销量来源。</div>
+      </div>
+      <div class="matrix-card">
+        <div class="pct">25%</div>
+        <div class="label">素人 / 真实用户（1w 以下）</div>
+        <div class="desc">真实买家 UGC。职能：铺量口碑，真实评价信任背书。内容方向：买家秀、长期使用反馈、对比旧款改变。</div>
+      </div>
+      <div class="matrix-card">
+        <div class="pct">10%</div>
+        <div class="label">剧情 / 情绪号</div>
+        <div class="desc">泛娱乐、生活情绪垂类。职能：破圈拉新，情绪共鸣触达泛人群。内容方向：生活情绪短剧、反转剧情。</div>
+      </div>
+    </div>
+
+    <h3>细分人群 × 达人定向匹配</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>细分人群</th><th>核心痛点</th><th>达人类型</th><th>内容钩子示例</th><th>平台优先</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>养宠家庭</strong></td>
+            <td>毛发缠绕、异味、频繁清理滚刷</td>
+            <td>宠物博主、养宠 vlog</td>
+            <td>「养了 2 只金毛，MOVA 用了 3 个月滚刷还是新的」</td>
+            <td>抖音 &gt; 小红书</td>
+          </tr>
+          <tr>
+            <td><strong>母婴家庭</strong></td>
+            <td>除菌、无二次污染、静音不扰娃</td>
+            <td>母婴育儿、宝妈生活博主</td>
+            <td>「宝宝爬地也放心，热水洗地 60℃ 高温除菌」</td>
+            <td>小红书 &gt; 抖音</td>
+          </tr>
+          <tr>
+            <td><strong>都市新中产</strong></td>
+            <td>颜值、科技感、省心免维护</td>
+            <td>高端家居、精致生活、大平层 vlog</td>
+            <td>「大平层装修完，唯一没换的就是 MOVA」</td>
+            <td>小红书 &gt; 抖音</td>
+          </tr>
+          <tr>
+            <td><strong>精致独居青年</strong></td>
+            <td>小户型适配、颜值、简单好用</td>
+            <td>租房改造、独居生活、极简风博主</td>
+            <td>「30㎡ 出租屋里最贵的家电，用了才知道值」</td>
+            <td>抖音 &gt; 小红书</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>达人内容 SOP 三层框架</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>第一层：脚本骨架（固定）</h4>
+        <p>决定叙事逻辑。常用骨架包括：痛点暴击型、长期使用体验型、竞品横评型、情绪共鸣型。骨架固定后，可批量复用于不同达人。</p>
+      </div>
+      <div class="card">
+        <h4>第二层：可变槽位（半固定）</h4>
+        <p>决定差异化方向。开场钩子、核心卖点、佐证场景、CTA 语气均为可替换槽位，按细分人群定制填充。槽位数量适中，过少频控衰退快，过多无法继承系统学习数据。</p>
+      </div>
+      <div class="card">
+        <h4>第三层：迭代周期（有规律变化）</h4>
+        <p>决定素材衰退管理。腰部种草内容 7 天评估，低于均值 50% 换钩子；头部横评内容最长跑 45 天；剧情号内容与大促节点强绑定。</p>
+      </div>
+    </div>
+
+    <h3>达人执行三大核心要求</h3>
+    <div class="highlight">
+      <strong>① 禁止样板间造假：</strong>所有合作素材强制要求真实居家环境实拍，合同明确「实景拍摄」条款，交付前审核场景真实度。<br><br>
+      <strong>② 全面去参数化表达：</strong>脚本审核重点检查专业术语，必须转化为可感知描述。例如：「2000Pa 强吸力」→「地缝里的灰一次扫净」；「VLM 大模型」→「玩具、宠物碗一个都不碰」。<br><br>
+      <strong>③ 强制长期追踪内容：</strong>腰部及以上达人须包含「使用 1 个月 / 3 个月后反馈」系列内容，建立长期真实口碑，对抗买前测评与买后现实的信任断层。
+    </div>
+  </div>
+</section>
+
+<!-- 三、内容策略 -->
+<section id="content">
+  <div class="container">
+    <div class="section-label">03 内容策略</div>
+    <h2>从「讲技术」到「讲生活痛点 + 情绪价值」</h2>
+    <p class="section-desc">内容表达方式的系统性转型是 MOVA 当前最紧迫的执行任务。核心逻辑：把「我有什么技术」换成「我能帮你解决什么麻烦」。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>技术描述（减少）</th><th>生活化描述（强化）</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>AI 双贴边、2000Pa 强吸力</td><td>墙角、踢脚线再也不留灰</td></tr>
+          <tr><td>活水热洗 60℃ 高温</td><td>拖地不用洗布，用完还是干净的</td></tr>
+          <tr><td>多重防缠毛设计</td><td>养 3 只猫，滚刷 3 个月还是新的</td></tr>
+          <tr><td>自动换拖布系统</td><td>脏拖布自动换，手不碰脏东西</td></tr>
+          <tr><td>VLM 大模型视觉识别</td><td>玩具、电线、宠物碗，一个都不会碰</td></tr>
+          <tr><td>三年整机质保</td><td>买贵一点，省心 3 年，不担心修不起</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>情绪化爆款话题方向</h3>
+    <div class="card-grid">
+      <div class="card">
+        <h4>双职工解放系列</h4>
+        <p>「不是不爱干净，是没时间」—— 聚焦下班后无力打扫的情绪共鸣，MOVA 作为时间解放工具。</p>
+      </div>
+      <div class="card">
+        <h4>独居自由系列</h4>
+        <p>「我不需要找保洁，我有 MOVA」—— 聚焦独居/租房人群自给自足的生活态度。</p>
+      </div>
+      <div class="card">
+        <h4>养宠反转系列</h4>
+        <p>「养宠的人不配有干净地板？我不信」—— 痛点反转，展示 MOVA 的真实解决能力。</p>
+      </div>
+      <div class="card">
+        <h4>使用前后对比系列</h4>
+        <p>「买 MOVA 之前 vs 之后，地板干净了，我也变懒了」—— 长期使用体验的情绪化呈现。</p>
+      </div>
+    </div>
+
+    <h3>平台差异化内容策略</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>平台</th><th>核心打法</th><th>内容侧重</th><th>达人优先</th><th>转化路径</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>抖音</strong></td>
+            <td>痛点暴击 + 剧情反转 + 实测爽感</td>
+            <td>15-60s 短视频，养宠实测、换布神器、情绪剧情</td>
+            <td>腰部生活家居 + 剧情号</td>
+            <td>短视频引流 → 直播间转化</td>
+          </tr>
+          <tr>
+            <td><strong>小红书</strong></td>
+            <td>真实长期使用体验 + 高端居家场景种草</td>
+            <td>图文/视频笔记，大平层实拍、母婴/新中产深度种草</td>
+            <td>腰部家居/母婴 + 素人买家秀</td>
+            <td>笔记种草 → 搜索拦截 → 电商转化</td>
+          </tr>
+          <tr>
+            <td><strong>B 站</strong></td>
+            <td>硬核技术拆解 + 跨圈种草</td>
+            <td>10-20min 深度测评、拆机解析、横向对比</td>
+            <td>科技数码头部 KOL</td>
+            <td>深度信任建立 → 站外搜索转化</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 四、闭环链路 -->
+<section id="funnel">
+  <div class="container">
+    <div class="section-label">04 运营闭环链路</div>
+    <h2>五段完整闭环设计</h2>
+    <p class="section-desc">从曝光到复购，构建完整的用户旅程闭环，确保每个节点的流量承接与转化效率。</p>
+
+    <div class="funnel">
+      <div class="funnel-step">
+        <div class="funnel-num">1</div>
+        <div class="funnel-content">
+          <h4>曝光入口</h4>
+          <p>达人种草内容（主）× 千川信息流加热（辅）× 搜索广告拦截（辅）</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">2</div>
+        <div class="funnel-content">
+          <h4>内容说服层（三层结构）</h4>
+          <p><strong>认知层</strong>（头部科技 KOL 横评）：建立技术差异化认知，非主力消耗层。<br>
+          <strong>种草层</strong>（腰部场景化达人）：养宠 / 母婴 / 新中产场景深度种草，主力转化层。<br>
+          <strong>破圈层</strong>（剧情 / 情绪号）：泛流量拉新，触达潜在人群。</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">3</div>
+        <div class="funnel-content">
+          <h4>承接转场</h4>
+          <p>直播间（主）× 电商详情页（辅）× 私信咨询（辅）</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">4</div>
+        <div class="funnel-content">
+          <h4>转化动作</h4>
+          <p>直播间下单 + 限时赠品话术 + 三年质保价值强化 → 促成支付</p>
+        </div>
+      </div>
+      <div class="funnel-step">
+        <div class="funnel-num">5</div>
+        <div class="funnel-content">
+          <h4>后链路放大</h4>
+          <p>买家秀回流 → 新素材原料 ｜ 老客私域 → 复购裂变 ｜ 售后满意 → 口碑 UGC 扩散</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>搜索拦截策略（补强国内认知短板）</h3>
+    <div class="highlight">
+      由于 MOVA 国内品牌认知度尚在建立期，搜索场景的品牌防御尤为关键。需在「扫地机器人推荐」「高端扫地机」等竞品关键词下布局达人内容占位；小红书搜索词「MOVA 值得买吗」「MOVA 独立品牌」等需有专项内容覆盖；利用素人 UGC + 腰部达人长期使用体验内容，建立搜索场景的信任背书。
+    </div>
+  </div>
+</section>
+
+<!-- 五、运营节奏 -->
+<section id="rhythm">
+  <div class="container">
+    <div class="section-label">05 运营节奏</div>
+    <h2>季度 SOP 与大促节奏规划</h2>
+    <p class="section-desc">日常运营保证下限，大促节点争取上限，新品上市触发素材策略整体升级。</p>
+
+    <h3>日常 SOP（非大促期）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>内容类型</th><th>发布频率</th><th>平台</th><th>KPI 指标</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>腰部达人场景种草</td><td>每周 8-12 条</td><td>抖音 + 小红书</td><td>互动率 &gt; 3%，完播率 &gt; 40%</td></tr>
+          <tr><td>素人 UGC / 买家秀</td><td>每周 15-20 条</td><td>抖音 + 小红书</td><td>覆盖量，真实评价密度</td></tr>
+          <tr><td>头部达人横评</td><td>每月 2-3 篇</td><td>B 站 + 抖音</td><td>播放量、品牌搜索指数提升</td></tr>
+          <tr><td>剧情 / 情绪号内容</td><td>每两周 1-2 条</td><td>抖音</td><td>播放量 &gt; 50w，涨粉效果</td></tr>
+          <tr><td>直播间常态运营</td><td>每周 3-5 场</td><td>抖音直播</td><td>GMV、GPM、平均停留时长</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>大促节点运营节奏</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>时间节点</th><th>核心动作</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>大促前 3 周</strong></td><td>集中上线「选购指南」「竞品横评」内容，腰部达人预热蓄水</td></tr>
+          <tr><td><strong>大促前 1 周</strong></td><td>素人 UGC 密集发布，头部达人限时推荐内容，搜索词布局到位</td></tr>
+          <tr><td><strong>大促当天</strong></td><td>直播间集中发力，千川加热达人素材，直播间限时赠品 + 质保升级话术</td></tr>
+          <tr><td><strong>大促后 1 周</strong></td><td>复盘爆款素材模板，提炼高 CTR 钩子，优质买家秀二次传播，沉淀进日常 SOP</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>数据监控核心指标</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>指标</th><th>健康基准</th><th>预警阈值</th><th>应对动作</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>完播率（短视频）</td><td>&gt; 40%</td><td class="tag tag-red">&lt; 25%</td><td>换开场钩子，前 3 秒重拍</td></tr>
+          <tr><td>互动率（点赞 + 评论 + 收藏）</td><td>&gt; 3%</td><td class="tag tag-red">&lt; 1.5%</td><td>换卖点方向或拍摄场景</td></tr>
+          <tr><td>达人带货转化率</td><td>&gt; 1.5%</td><td class="tag tag-yellow">&lt; 0.8%</td><td>优化落地页 + 直播间承接话术</td></tr>
+          <tr><td>搜索品牌词增幅</td><td>月环比 &gt; 15%</td><td class="tag tag-yellow">月环比 &lt; 5%</td><td>加大头部达人或大促节点投入</td></tr>
+          <tr><td>差评 / 负面评论率</td><td>&lt; 2%</td><td class="tag tag-red">&gt; 5%</td><td>启动公关响应 + 正向 UGC 对冲</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quote">
+      <p>技术强 ≠ 自然卖得好<br>内容对，才能让用户感知技术价值</p>
+      <small>靠分层达人矩阵种草 A2 人群，靠场景化真实内容打通 A3 决策，靠三年质保和高端定位建立品牌溢价壁垒<br>用「小而精、准而深」的运营路线，快速在高端清洁电器赛道建立不可替代的品牌心智</small>
+    </div>
+  </div>
+</section>
+
+<footer>
+  MOVA 运营策略部 · 2026年6月 · 内部策略参考
+</footer>
+
+</body>
+</html>
